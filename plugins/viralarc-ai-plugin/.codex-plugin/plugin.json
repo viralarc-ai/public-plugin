@@ -1,6 +1,6 @@
 {
   "name": "viralarc-ai-plugin",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Manage ViralArc social workflows, lead lists, forms, and CouponCity campaigns through the ViralArc AI MCP server.",
   "author": {
     "name": "ViralArc",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "ViralArc AI",
     "shortDescription": "Manage social workflows",
-    "longDescription": "Work with your ViralArc-connected accounts from chat. Search and filter real Threads posts, prepare drafts or send requested replies, inspect posts and comments, manage supported automations and scheduled replies, and work with lead lists, forms, and CouponCity campaigns. Create coupon drafts, publish requested offers, manage channel links and staff roles, inspect campaign results, and redeem explicitly supplied customer codes. CouponCity and forms do not require a connected social account. Available operations depend on your connected platform, provider, plan, and permissions. Searches and actions retain ViralArc's existing credit and rate limits. Connect your ViralArc account through OAuth to get started.",
+    "longDescription": "Connect your ViralArc account through OAuth to manage your social workflows from ChatGPT. (1) Use \"Topic Tracking / 海巡\" to search and filter real Threads posts and prepare drafts or send requested replies. (2) Inspect posts and comments, manage supported automations and scheduled replies, including \"Comment-to-DM automation / 留言轉私訊\" on supported Instagram and Facebook accounts. (3) Organize lead lists that combine signals from your connected social accounts to identify the most promising leads. You can also create ViralArc forms and manage CouponCity coupon campaigns. Forms and CouponCity work without a connected social account. Operations depend on your connected platform, provider, plan, and permissions. ViralArc credit and rate limits apply.",
     "developerName": "ViralArc",
     "category": "Business & Operations",
     "capabilities": [
@@ -37,7 +37,8 @@
       "Show my connected ViralArc accounts and their automation capabilities.",
       "Search Threads for posts about my topic and help me draft a reply.",
       "Review my ViralArc automations and scheduled replies."
-    ]
+    ],
+    "supportURL": "https://viralarc.ai/en/agentic"
   },
   "extensions": {
     "com.openai": {

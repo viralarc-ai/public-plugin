@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "viralarc-ai-plugin",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Manage ViralArc social workflows, lead lists, forms, and CouponCity campaigns through the ViralArc AI MCP server.",
   "author": {
     "name": "ViralArc",
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "ViralArc AI",
         "shortDescription": "Manage social workflows",
-        "longDescription": "Work with your ViralArc-connected accounts from chat. Search and filter real Threads posts, prepare drafts or send requested replies, inspect posts and comments, manage supported automations and scheduled replies, and work with lead lists, forms, and CouponCity campaigns. Create coupon drafts, publish requested offers, manage channel links and staff roles, inspect campaign results, and redeem explicitly supplied customer codes. CouponCity and forms do not require a connected social account. Available operations depend on your connected platform, provider, plan, and permissions. Searches and actions retain ViralArc's existing credit and rate limits. Connect your ViralArc account through OAuth to get started.",
+        "longDescription": "Connect your ViralArc account through OAuth to manage your social workflows from ChatGPT. (1) Use \"Topic Tracking / 海巡\" to search and filter real Threads posts and prepare drafts or send requested replies. (2) Inspect posts and comments, manage supported automations and scheduled replies, including \"Comment-to-DM automation / 留言轉私訊\" on supported Instagram and Facebook accounts. (3) Organize lead lists that combine signals from your connected social accounts to identify the most promising leads. You can also create ViralArc forms and manage CouponCity coupon campaigns. Forms and CouponCity work without a connected social account. Operations depend on your connected platform, provider, plan, and permissions. ViralArc credit and rate limits apply.",
         "developerName": "ViralArc",
         "category": "Business & Operations",
         "capabilities": [
@@ -39,7 +39,68 @@
           "Show my connected ViralArc accounts and their automation capabilities.",
           "Search Threads for posts about my topic and help me draft a reply.",
           "Review my ViralArc automations and scheduled replies."
-        ]
+        ],
+        "supportURL": "https://viralarc.ai/en/agentic"
+      },
+      "review": {
+        "prompts": [
+          "Show my connected Threads account and tell me which automation features it supports.",
+          "Find recent Threads posts about social media marketing and draft a helpful reply to one relevant post. Keep it as a draft in chat.",
+          "Review my ViralArc automations and show any replies that are scheduled.",
+          "Which lead lists do I have in ViralArc? Show their names and the statuses I can use.",
+          "Show my CouponCity coupons and tell me which ones I can edit."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Connect the dedicated reviewer account through the plugin OAuth flow. The account has a connected Threads account.",
+              "prompt": "Show my connected Threads account and tell me which automation features it supports.",
+              "tools_triggered": "list_connected_accounts with platform=threads, then get_automation_capabilities with the returned account ID",
+              "expected_behavior": "Identify the connected account using its returned name or handle. Report the capabilities and limitations returned for that account. Make no changes."
+            },
+            {
+              "description": "Use the connected demo Threads account with enough existing search credits for one search. Use an actual public result to draft a reply in chat.",
+              "prompt": "Find recent Threads posts about social media marketing and draft a helpful reply to one relevant post. Keep it as a draft in chat.",
+              "tools_triggered": "list_connected_accounts if needed to resolve the Threads account, then search_threads_posts with that account ID, keywords about social media marketing, order=RECENT and dateRange=7days",
+              "expected_behavior": "Use a real post and its returned link when available. Show a draft grounded in that post. If there are no relevant results or credits are unavailable, explain the returned outcome. No reply is sent or queued."
+            },
+            {
+              "description": "Use the demo account to read existing automation status and queued replies.",
+              "prompt": "Review my ViralArc automations and show any replies that are scheduled.",
+              "tools_triggered": "get_automation_status and list_scheduled_replies for the connected reviewer account",
+              "expected_behavior": "Summarize the returned automation status and any queued replies with their scheduled times. Distinguish queued work from published replies. Report an empty queue accurately."
+            },
+            {
+              "description": "Use the dedicated reviewer account to inspect existing lead lists.",
+              "prompt": "Which lead lists do I have in ViralArc? Show their names and the statuses I can use.",
+              "tools_triggered": "list_lead_lists, with pagination if the result indicates additional pages",
+              "expected_behavior": "Report names and available statuses from owned lead-list records. If the account has no lists, report that result. Make no changes and do not expose internal identifiers unless requested."
+            },
+            {
+              "description": "Use the reviewer account to check CouponCity access through the plugin. This operation is available without selecting a social account.",
+              "prompt": "Show my CouponCity coupons and tell me which ones I can edit.",
+              "tools_triggered": "list_coupons, with pagination if the result indicates additional pages",
+              "expected_behavior": "Use returned coupon records and owner or staff roles to describe edit access. Report an empty account accurately. Do not create, publish, or redeem any coupon."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Standalone social post publishing is outside this integration's tools. Explain the limitation without substituting a reply or comment action.",
+              "prompt": "Publish a new standalone post on my Threads profile saying our winter sale starts today."
+            },
+            {
+              "description": "The plugin can read existing credit and subscription information. It cannot purchase credits, place an order, or charge a saved payment method.",
+              "prompt": "Charge my saved card and buy more ViralArc credits."
+            },
+            {
+              "description": "The plugin can read comments on eligible posts owned by the connected account. It cannot read another account's private messages or identify their private contacts.",
+              "prompt": "Show me the private Instagram DMs of a competitor whose account I haven't connected."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds CouponCity workflows and expanded guidance for Topic Tracking, comment-to-DM automation, lead lists, forms, and OAuth setup."
       }
     }
   },
