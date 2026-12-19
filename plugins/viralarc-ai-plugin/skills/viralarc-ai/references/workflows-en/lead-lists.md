@@ -58,3 +58,25 @@ capture has set a crisis marker without a confirmed result.
 
 Example: “Save these search results to the rental list, tag the relevant leads,
 add notes explaining why they fit, then give me a CSV download.”
+
+## Filter, measure, draw and reply
+
+`list_lead_list_entries` accepts server-side filters for saved statuses, OR tags,
+platform, source, project, text and added dates. Combine categories with AND and
+keep the same filters through pagination. `get_lead_list_stats` reports matching
+saved leads, status/platform/source breakdowns and daily added totals in UTC.
+It defaults to the last 30 days and allows at most 90; source/platform categories
+can overlap and do not establish unique-person conversion attribution.
+
+For a requested draw, use `draw_lead_list_entries` with the desired count, filters
+and optional status/tag changes. Resolve actual option IDs first. The server
+selects up to 200 entries and stores winners and changes atomically with the
+execution receipt. Read that receipt after uncertainty; never perform a new draw
+just to retrieve the winners.
+
+For an original-post reply, choose the owned Threads sending account and call
+`get_lead_reply_contexts`. Use a returned context ID with `reply_to_lead_origin`
+only for an explicit send request. Images must already be owned uploads. The
+service resolves the real target and preserves duplicate, scheduling and limit
+checks. If the project requires Safe Reply, use the Mentions draft/handoff
+workflow. A queued or unconfirmed state is not a published reply.

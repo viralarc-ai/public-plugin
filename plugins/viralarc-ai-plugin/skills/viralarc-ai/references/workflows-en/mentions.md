@@ -12,10 +12,10 @@ rules. Its tabs separate pending, needs-review, and processed entries.
 | Name | The custom view's label. |
 | Entry type | Root posts, direct replies, nested replies, or unknown reply depth. |
 | Media type | Text, image, video, carousel, or unknown. |
-| Keywords | Match mention text or root-post text; contains, exact, or regex matching; all/any/excluded words and case sensitivity. |
+| Keywords | Match mention text or root-post text; contains, exact, regex, or fuzzy matching; all/any/excluded words and case sensitivity. |
 | Publication time | Start and end bounds. |
 | Linked lead list | Destination for explicit capture; linking alone adds nobody. |
-| Safe reply | Use a native browser composer handoff rather than an API send. |
+| Reply method | Choose direct API delivery or a user-operated browser reply in the composer. |
 
 The reply-settings side panel stores named reply choices with relative weights,
 text/media, and optional linked-list tags. Text-only choices can use a separate
@@ -55,3 +55,22 @@ send or composer handoff alone does not.
 
 Example: “Collect Threads mentions about delivery delays, exclude our own ads,
 save approved authors to the support list, and prepare replies for review.”
+
+## Fuzzy matching and AI-generated drafts
+
+Keyword filters also support `fuzzy`, with `minimum_similarity` greater than
+zero and at most one; the default is 0.9. Preserve all/any/excluded groups,
+case-sensitivity and the selected entry/root-post target when editing.
+
+Use `update_mention_reply_settings` with the saved reply revision to select
+`mode: "ai"` and set `prompt`, or return to `mode: "templates"`. Omitted settings
+and inactive templates/image pools are retained. Existing uploaded media can be
+used; the tool does not upload images.
+
+Call `prepare_mention_reply` with `generate: true`, the current project entry
+version and `configRevision` to generate through the existing participant-context
+pipeline. This consumes the existing generation credits and returns a draft.
+For an explicit regeneration, pass `previousDraft` to preserve its selected
+media. Do not combine generation with explicit content, a template or random
+selection. Reuse the returned draft for retries; generation alone neither sends
+nor captures a lead.

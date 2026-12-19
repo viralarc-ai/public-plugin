@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "viralarc-ai-plugin",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Manage ViralArc social workflows, lead lists, forms, and CouponCity campaigns through the ViralArc AI MCP server.",
   "author": {
     "name": "ViralArc",
@@ -100,7 +100,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds CouponCity workflows and expanded guidance for Topic Tracking, comment-to-DM automation, lead lists, forms, and OAuth setup."
+        "release_notes": "Adds account-wide comment automation, generated Mentions drafts, lead-list analytics and draws, Safe Reply verification, booking forms, CouponCity scanner invitations, and Fabric tracking guidance."
       }
     }
   },

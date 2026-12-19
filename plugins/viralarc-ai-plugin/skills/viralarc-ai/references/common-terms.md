@@ -12,6 +12,7 @@ labels. Use the name in the user’s language when explaining a feature.
 | 咖尼發發 / Kani Fafa | The FAFA brand. |
 | CreatorOS | The creator workspace for developing and publishing content. |
 | GEOgraph | A separate ViralArc product for content and search visibility. |
+| Fabric | A workspace for tracking selected public Threads posts and their performance over time. |
 | Shortlink | The short-link product, also shown as Marketing Short Links. |
 
 ## Product areas and branded feature names
@@ -30,6 +31,7 @@ labels. Use the name in the user’s language when explaining a feature.
 | Reply History | 回覆紀錄 | 回覆纪录 | 返信履歴 | Lịch sử phản hồi | ประวัติการตอบกลับ | Reply drafts awaiting review, scheduled replies, and previously sent replies. |
 | CouponCity | 酷碰城市 | 酷碰城市 | CouponCity | CouponCity | CouponCity | Create and publish coupons, manage claim/redemption rules, staff access, tracked share links, and campaign results. |
 | Form Studio | 表單製造所 | 表单制造所 | フォーム工房 | Xưởng biểu mẫu | สตูดิโอแบบฟอร์ม | Create and publish forms, then collect and review responses. |
+| Threads Post Trend Tracking | 脆文曲線追蹤 | 脆文曲线追踪 | Threads投稿の推移追跡 | Theo dõi xu hướng bài đăng Threads | ติดตามแนวโน้มโพสต์ Threads | Track selected public Threads URLs and their metric/comment history in Fabric. Separate from Topic Patrol keyword searches. |
 | Marketing Short Links | 行銷短網址 | 营销短网址 | マーケティング短縮URL | Liên kết ngắn tiếp thị | ลิงก์สั้นการตลาด | Create short marketing links and track link activity. Also called Shortlink. |
 | Vote Together | 大家投票趣 | 大家投票趣 | みんなで投票 | Cùng nhau bình chọn | โหวตไปด้วยกัน | Create voting activities and collect votes. Also called TogetVote. |
 | CreatorOS | CreatorOS | CreatorOS | CreatorOS | CreatorOS | CreatorOS | A creator workspace for ideas, scripts, recording, and publishing. |

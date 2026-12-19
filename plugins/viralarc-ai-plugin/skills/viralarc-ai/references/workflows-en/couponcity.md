@@ -67,3 +67,18 @@ already-used claim must not be redeemed again. After an uncertain redemption,
 read `get_agent_action_status` using the execution ID before any retry. A repeated
 logical operation should retain its MCP idempotency key when the host supports
 it; a new key does not make it safe to repeat an uncertain redemption.
+
+## Language and scanner invitations
+
+Coupon definitions support Traditional/Simplified Chinese, English, Japanese,
+Vietnamese and Thai through `language`; preserve the saved language when making
+unrelated edits.
+
+Scanner invitations are separate from registered editor/redeemer roles. Owners
+can use `list_coupon_scanner_invites`, `create_coupon_scanner_invite` and
+`revoke_coupon_scanner_invite` for a published coupon. Choose a clear label and
+expiry. A newly created link grants scanner access to its holder: deliver it only
+to the intended staff member, never in public campaign content. Existing grant
+reads return activation state and expiry, not the invitation credential.
+Reports may identify a scanner label instead of a registered staff user; a null
+staff user ID is valid for these redemptions.

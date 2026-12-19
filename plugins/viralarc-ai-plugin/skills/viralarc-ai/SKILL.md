@@ -1,6 +1,6 @@
 ---
 name: viralarc-ai
-description: Use ViralArc's connected MCP tools to inspect social accounts and posts, search or filter Threads posts, draft or send requested replies, manage automations and queued replies, and work with lead lists, forms, or CouponCity coupons. Use for setup when this plugin is installed.
+description: Use ViralArc's connected MCP tools to inspect social accounts and posts, search or filter Threads posts, draft or send requested replies, manage automations and queued replies, and work with lead lists, booking forms, CouponCity coupons, or Fabric post tracking. Use for setup when this plugin is installed.
 ---
 
 # ViralArc AI
@@ -11,7 +11,7 @@ Use returned IDs and receipts; never invent accounts, posts, comments, or result
 
 ## Connect and select an account
 
-CouponCity and Form Studio work without a connected social account. An empty
+CouponCity, Form Studio and Fabric post tracking work without a connected social account. An empty
 social-account list does not block those workflows.
 
 1. Discover this plugin's MCP connection using the host's connector or tool

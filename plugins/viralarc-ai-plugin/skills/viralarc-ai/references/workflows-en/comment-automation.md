@@ -64,3 +64,17 @@ For imported commenters and CSV downloads, read [lead lists](lead-lists.md).
 Example: “On this Instagram post, privately send the guide to people who comment
 GUIDE, keep the public reply short, track the link, and add them to my guide list.
 Apply it to future comments and these five existing comments.”
+
+## Account defaults and post overrides
+
+For future comments across an account, create with `scope: "account"` and omit
+`postId`. For one post, use `scope: "post"` and its actual `postId`. Read existing
+projects first to avoid duplicate defaults or overrides. An explicit per-post
+rule owns that post even when paused or when its keywords do not match; the
+account default does not take over. `get_project` reports the scope and whether
+the rule overrides the account default. Patches retain the current target.
+Changing future-comment settings never replies to historical comments; that
+requires the separate, explicitly requested batch operation.
+
+Use `get_effective_comment_automation` with the owned account and synced post to
+resolve the effective rule and source before explaining its behavior.

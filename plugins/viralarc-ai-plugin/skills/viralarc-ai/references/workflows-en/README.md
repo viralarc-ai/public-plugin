@@ -15,6 +15,7 @@ plugin. Use [common terms](../common-terms.md) for localized brand names.
 | [Lead List](lead-lists.md) | Lists and entries, statuses/tags/notes, preferences, source imports, sharing, and CSV downloads. |
 | [Form Studio](forms.md) | Question types, conditions, settings, revisions, draft/publish, and submitted responses. |
 | [CouponCity](couponcity.md) | Coupon drafts/publication, claim rules, tracked channels, staff roles, reports, and explicit customer-code redemption. |
+| [Fabric post tracking](fabric-tracking.md) | Track selected public Threads URLs, polling settings, historical metrics and cached comments. |
 | [Accounts and connections](accounts-and-connections.md) | Account selection, reconnection, LINE, and OAuth-connected apps. |
 | [Business Profile](business-profiles.md) | Brand context, profile settings, account assignment, and Creator Profile distinctions. |
 | [Automations and Reply History](automations-and-reply-history.md) | Lifecycle controls, drafts, queued delivery, cancellation, and receipt recovery. |

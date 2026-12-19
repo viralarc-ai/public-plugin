@@ -14,6 +14,7 @@
 | [客戶名單](lead-lists.md) | 名單與項目、狀態標籤備註、偏好設定、來源匯入、分享及 CSV 下載。 |
 | [表單製造所](forms.md) | 題型、條件、設定、版本、草稿發布與已送出回覆。 |
 | [酷碰城市](couponcity.md) | 優惠券草稿與發布、領取規則、渠道追蹤、人員權限、成效及顧客核銷碼操作。 |
+| [Fabric 脆文曲線追蹤](fabric-tracking.md) | 追蹤指定公開 Threads 網址、同步設定、歷史指標與快取留言。 |
 | [社群連結](accounts-and-connections.md) | 選擇帳號、重新連接、LINE 與 OAuth 授權應用程式。 |
 | [品牌資料](business-profiles.md) | 品牌脈絡、資料設定、帳號指派與創作者資料的差別。 |
 | [自動化總覽與回覆紀錄](automations-and-reply-history.md) | 啟停刪除、草稿、佇列發送、取消及結果查核。 |

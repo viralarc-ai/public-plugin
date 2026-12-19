@@ -48,3 +48,18 @@ required fields, and whether the user wants a draft or a public form.
 
 Example: “Create a two-page consultation form with contact details and a service
 question, require sign-in, allow one response per person, and save it as a draft.”
+
+## Booking questions
+
+Booking fields connect a Google Calendar to weekly hours, per-date exceptions,
+slot duration/step, buffers, advance notice and a booking horizon. Read
+`get_form_booking_setup` for the integration account email, then have the owner
+share the intended calendar with event-edit permission. Do not ask for private
+keys or service-account credentials. Saving remains a draft operation; publishing
+checks calendar access.
+
+Use `list_form_booking_slots` with a field ID from the published form, UTC ISO
+boundaries and a range of at most 45 days. Results are capped at 200 slots;
+if truncated, narrow the range. This does not reserve an appointment or create an
+event. Booking responses include the booked start/end and calendar event ID;
+interpret them using their original form version.

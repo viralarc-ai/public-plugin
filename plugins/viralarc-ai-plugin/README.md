@@ -3,7 +3,7 @@
 
 ViralArc AI connects Claude to your ViralArc account through OAuth. Use it to
 search and filter Threads posts, prepare replies, manage requested automations,
-maintain lead lists, create forms, and run CouponCity campaigns. Operations use
+maintain lead lists, configure booking forms, run CouponCity campaigns, and track public Threads posts in Fabric. Operations use
 your existing platform permissions, subscription features, credits and limits.
 
 ## Install in Claude Code
@@ -74,11 +74,11 @@ npm run build:plugin -- skill
 | `skill` | Users importing the bundled skills separately | Skill directories and their references only; requires a separately connected ViralArc MCP server. |
 
 ZIPs are created at the repository root with the target and shared version in
-the filename, for example `viralarc-ai-plugin-chatgpt-1.0.6.zip`. Every build
+the filename, for example `viralarc-ai-plugin-chatgpt-1.0.8.zip`. Every build
 starts in a fresh temporary directory; files from other targets cannot survive
 from a previous archive.
 
-The `skill` target creates `viralarc-ai-plugin-skill-1.0.6.zip` with
+The `skill` target creates `viralarc-ai-plugin-skill-1.0.8.zip` with
 `viralarc-ai/SKILL.md` and all supporting files directly under the skill's folder.
 It excludes plugin manifests, MCP configuration, and private App settings.
 
@@ -181,3 +181,19 @@ CouponCity tools require Landing and AI deployments using models 51.19.0 or newe
 The connection still uses the existing OAuth setup and `mcp:all` scope.
 The shared skills include English and Traditional Chinese CouponCity workflows.
 Live tool availability remains authoritative until the services are deployed.
+
+## Updated workflows
+
+The bundled guides cover account-wide comment defaults and per-post overrides,
+fuzzy mention filters and AI-generated drafts, filtered lead lists, statistics,
+random draws and original-post replies, Safe Reply checks, booking availability,
+CouponCity languages and scanner invitations, and Fabric post trend tracking.
+These workflows require the corresponding AI and Landing service update. The
+live tool catalog is authoritative; if a tool is absent, explain that the server
+needs updating rather than simulating it. Existing native editor workflows remain
+available when the user asks to use the product UI.
+
+Booking questions use the owner's shared Google Calendar to check availability;
+accepted bookings create calendar events through ViralArc. Fabric reads public
+Threads post metrics and comments through the configured collection services.
+These operations use the same service data handling as their product interfaces.

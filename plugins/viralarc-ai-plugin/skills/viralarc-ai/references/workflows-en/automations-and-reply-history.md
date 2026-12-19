@@ -48,3 +48,15 @@ For capture from selected sent-history records, use
 
 Example: “Pause my rental patrol, review its pending drafts, send this edited
 reply, and cancel the two queued replies I selected.”
+
+## Topic Patrol Safe Reply verification
+
+Read `get_topic_reply_status` for the current server-controlled verification and
+retry state. `begin_topic_safe_reply` prepares a user-operated Threads text
+web-intent link and begins verification; the user must attach any media manually.
+Neither the handoff nor opening Threads proves publication.
+
+Use `check_topic_reply` to verify actual publication without resending.
+`retry_topic_reply` only unlocks another handoff after the server confirms
+eligibility; it does not publish. Errors, elapsed time and incomplete history
+must never be treated as proof that nothing was sent.
